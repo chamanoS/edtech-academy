@@ -1,43 +1,21 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, ChevronDown, GraduationCap, Menu, MoveUpRight, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, ChevronDown, GraduationCap, MoveUpRight, ShieldCheck, Sparkles } from 'lucide-react';
+import Navbar from '../components/layout/Navbar';
+import Footer from '../components/layout/Footer';
+import Crest from '../components/branding/Crest';
+import Contact from '../components/sections/Contact';
 
-function Crest({ small = false }: { small?: boolean }) {
-  return <div className={`crest ${small ? 'crest-small' : ''}`} aria-label="Chamano EdTech Academy C crest">
-    <svg viewBox="0 0 64 72" role="img" aria-hidden="true">
-      <path d="M32 3 57 12v22c0 16-10 27-25 35C17 61 7 50 7 34V12L32 3Z" fill="none" stroke="currentColor" strokeWidth="1.6"/>
-      <path d="M43 22a17 17 0 1 0 0 28" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
-      <path d="M44 22h-7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-    </svg>
-  </div>;
-}
+
 
 function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [enquiryStatus, setEnquiryStatus] = useState('');
   const reduceMotion = useReducedMotion();
   const reveal = reduceMotion ? {} : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.18 }, transition: { duration: .65, ease: 'easeOut' as const } };
-  const handleEnquirySubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setEnquiryStatus('Thank you. The enquiry form is ready for connection to the academy email or booking system before launch.');
-  };
+  
 
   return <div className="site-shell">
-    <div className="announcement"><span className="announcement-dot"/> A new kind of learning experience <span className="announcement-line"/> Enquiries now open <ArrowUpRight size={12}/></div>
-    <header className="navbar">
-      <a className="brand" href="#home" aria-label="Chamano EdTech Academy home"><Crest small/><span className="brand-type"><strong>Chamano</strong><small>EDTECH ACADEMY</small></span></a>
-      <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'}>
-        <a href="#about" onClick={() => setMenuOpen(false)}>Founder</a>
-        <a href="#programmes" onClick={() => setMenuOpen(false)}>Learning paths</a>
-        <a href="#approach" onClick={() => setMenuOpen(false)}>Our approach</a>
-        <a href="#experience" onClick={() => setMenuOpen(false)}>The experience</a>
-        <a href="#testimonials" onClick={() => setMenuOpen(false)}>Testimonials</a>
-        <a className="nav-mobile-cta" href="#contact" onClick={() => setMenuOpen(false)}>Start learning <ArrowUpRight size={15}/></a>
-      </nav>
-      <a className="nav-cta" href="#contact">Start learning <ArrowUpRight size={15}/></a>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X/> : <Menu/>}</button>
-    </header>
+   <Navbar />
 
     <main>
       <section className="hero" id="home">
@@ -136,35 +114,13 @@ function Home() {
         ['How do I get started?','Send an enquiry through the contact section. We will discuss your goals and help identify the right subject, course or learning pathway.'],
       ].map(([q,a],i) => <div className="faq-item" key={q}><button onClick={() => setActiveFaq(activeFaq === i ? null : i)} aria-expanded={activeFaq === i}><span>{q}</span><ChevronDown className={activeFaq === i ? 'chevron open' : 'chevron'} size={18}/></button><AnimatePresence initial={false}>{activeFaq === i && <motion.div className="faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}><p>{a}</p></motion.div>}</AnimatePresence></div>)}</div></section>
 
-      <section className="contact contact-form-section" id="contact">
-        <div className="contact-form-inner">
-          <div className="contact-intro">
-            <div className="section-kicker">LET'S WORK TOGETHER</div>
-            <h2>Ready to take<br/>the next <em>step?</em></h2>
-            <p>Tell us what you want to learn, where you need support or what you'd like to build. We'll help you find the right place to begin.</p>
-            <div className="contact-promise"><span/> PERSONAL GUIDANCE. A CLEAR WAY FORWARD.</div>
-          </div>
-          <form className="enquiry-form" onSubmit={handleEnquirySubmit}>
-            <div className="form-row">
-              <label>NAME<input name="name" type="text" placeholder="Your name" autoComplete="name" required/></label>
-              <label>EMAIL<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required/></label>
-            </div>
-            <label>WHAT WOULD YOU LIKE HELP WITH?
-              <select name="interest" defaultValue="" required>
-                <option value="" disabled>Select a learning pathway</option>
-                <option>Academic learning</option><option>Technology &amp; data</option><option>Hebrew studies</option><option>Not sure yet — help me choose</option>
-              </select>
-            </label>
-            <label>TELL US A LITTLE ABOUT IT<textarea name="message" rows={4} placeholder="What are you hoping to learn or achieve?" required/></label>
-            <button className="button button-gold enquiry-submit" type="submit">Prepare my enquiry <ArrowUpRight size={16}/></button>
-            {enquiryStatus && <p className="form-status" role="status">{enquiryStatus}</p>}
-            <span className="form-footnote">Your details will only be used to respond to your enquiry.</span>
-          </form>
-        </div>
-      </section>
-    </main>
+    
+     <Contact />
 
-    <footer className="footer"><a className="brand footer-brand" href="#home"><Crest small/><span className="brand-type"><strong>Chamano</strong><small>EDTECH ACADEMY</small></span></a><span className="footer-motto">Academic learning · Languages · Technology</span><span className="footer-copy">© 2026 Chamano EdTech Academy. Learning with purpose.</span></footer>
+      </main>
+
+      <Footer />
+
   </div>;
 }
 
