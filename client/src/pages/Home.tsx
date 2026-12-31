@@ -5,6 +5,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import Crest from '../components/branding/Crest';
 import Contact from '../components/sections/Contact';
+import SectionHeading from '../components/ui/SectionHeading';
 
 
 
@@ -52,7 +53,19 @@ function Home() {
       </section>
 
       <section className="programmes section-pad" id="programmes">
-        <motion.div className="section-heading" {...reveal}><div><div className="section-kicker">03 / AREAS OF LEARNING</div><h2>Choose your <em>next step.</em></h2></div><p>Three clear pathways. A range of ways to build knowledge, confidence and practical capability.</p></motion.div>
+        
+        <motion.div {...reveal}>
+        <SectionHeading
+            eyebrow="03 / AREAS OF LEARNING"
+            title={
+            <>
+                Choose your <em>next step.</em>
+            </>
+            }
+            description="Three clear pathways. A range of ways to build knowledge, confidence and practical capability."
+        />
+        </motion.div>
+
         <div className="pathway-grid">
           <motion.article className="pathway-card" {...reveal}>
             <div className="pathway-top"><span className="pathway-number">01</span><span className="pathway-symbol">∑</span></div>
@@ -99,7 +112,16 @@ function Home() {
 
 
       <section className="testimonials section-pad" id="testimonials">
-        <motion.div className="section-heading" {...reveal}><div><div className="section-kicker">05 / THE LEARNING COMMUNITY</div><h2>Learning is personal.<br/><em>So are the stories.</em></h2></div><p>Honest reflections from learners, parents and people who have experienced the work.</p></motion.div>
+        <motion.div  {...reveal}>
+            <SectionHeading
+                eyebrow="05 / THE LEARNING COMMUNITY"
+                title={
+                <>
+                    Learning is personal.<br/><em>So are the stories.</em>
+                </>
+                }
+                description="Honest reflections from learners, parents and people who have experienced the work."
+            /></motion.div>
         <div className="testimonial-grid">
           <article className="testimonial-card"><span className="testimonial-type">LEARNER EXPERIENCE</span><div className="testimonial-quote">“</div><h3>Your learning story belongs here.</h3><p>We will feature genuine feedback from learners who have given permission to share their experience.</p><span className="testimonial-credit">LEARNER · SHARED WITH PERMISSION</span></article>
           <article className="testimonial-card"><span className="testimonial-type">PARENT PERSPECTIVE</span><div className="testimonial-quote">“</div><h3>A parent's perspective matters.</h3><p>Feedback from parents and guardians will help families understand what learning with Chamano is like.</p><span className="testimonial-credit">PARENT / GUARDIAN · SHARED WITH PERMISSION</span></article>
